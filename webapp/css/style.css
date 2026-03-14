@@ -1,0 +1,328 @@
+:root {
+    /* 3D Sky Blue Color Palette */
+    --sky-primary: #0284c7;      /* Deep Sky Blue */
+    --sky-light: #38bdf8;        /* Bright Sky Blue */
+    --sky-lighter: #e0f2fe;      /* Very Light Sky Blue */
+    --sky-dark: #0369a1;         /* Dark Sky Blue */
+    
+    --success-green: #059669;
+    --warning-orange: #d97706;
+    
+    /* 3D Backgrounds */
+    --page-bg: #f0f8ff; /* Alice Blue */
+    --card-bg: linear-gradient(145deg, #ffffff, #f0f8ff);
+    --card-surface: #ffffff;
+    
+    /* Text */
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    
+    /* 3D Shadows - Outer (Drop) and Inner (Highlight) */
+    --shadow-3d: 
+        8px 8px 16px rgba(186, 219, 245, 0.6), 
+        -8px -8px 16px rgba(255, 255, 255, 0.9);
+    
+    --shadow-3d-hover: 
+        12px 12px 20px rgba(186, 219, 245, 0.7), 
+        -12px -12px 20px rgba(255, 255, 255, 1);
+        
+    --shadow-3d-inset: 
+        inset 4px 4px 8px rgba(186, 219, 245, 0.5), 
+        inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+
+    /* 3D Button Shadows (Floating) */
+    --btn-shadow: 0 6px 0 var(--sky-dark), 0 10px 10px rgba(0,0,0,0.15);
+    --btn-shadow-active: 0 2px 0 var(--sky-dark), 0 4px 4px rgba(0,0,0,0.15);
+    
+    --radius-lg: 20px;
+    --radius-md: 12px;
+}
+
+/* Base App Page Styling Background */
+.sapUiBody, .sapMPage, .sapMPageBgStandard {
+    background-color: var(--page-bg) !important;
+    background-image: 
+        radial-gradient(at 0% 0%, var(--sky-lighter) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, #ffffff 0px, transparent 50%) !important;
+}
+
+/* App Header Styling - 3D Bar */
+.sapMPageHeader {
+    background: var(--card-bg) !important;
+    border-bottom: 2px solid #e0f2fe !important;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1) !important;
+}
+.sapMPageHeader .sapMTitle {
+    color: var(--sky-dark) !important;
+    font-weight: 900 !important;
+    font-size: 1.5rem;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(255,255,255,0.8), -1px -1px 2px rgba(0,0,0,0.1);
+}
+
+/* 3D Neumorphic Dashboard Cards */
+.sapUiSizeCompact .dashboardCard {
+    margin: 15px 20px 20px 0;
+    padding: 2rem;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3d);
+    min-width: 250px;
+    border: 1px solid rgba(255,255,255,0.6);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* Inner 3D Gradient accent bar */
+.sapUiSizeCompact .dashboardCard::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, var(--sky-primary), var(--sky-light));
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.sapUiSizeCompact .dashboardCard:nth-child(2)::before {
+    background: linear-gradient(90deg, var(--warning-orange), #fcd34d);
+}
+.sapUiSizeCompact .dashboardCard:nth-child(3)::before {
+    background: linear-gradient(90deg, var(--success-green), #34d399);
+}
+
+.sapUiSizeCompact .dashboardCard:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-3d-hover);
+}
+
+.dashboardTitle {
+    font-size: 1.3rem !important;
+    font-weight: 800 !important;
+    color: var(--text-main);
+    text-transform: capitalize;
+}
+
+.dashboardSubTitle {
+    font-size: 0.9rem !important;
+    color: var(--sky-dark);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.dashboardValue {
+    font-size: 3.5rem !important;
+    font-weight: 900 !important;
+    display: flex;
+    align-items: center;
+    color: var(--sky-dark);
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1); /* 3D text pop */
+}
+
+/* 3D Pop-out Icon Backgrounds */
+.dashboardIcon {
+    font-size: 2.2rem !important;
+    margin-right: 20px;
+    padding: 15px;
+    border-radius: 50%;
+    /* Outer highlight + drop shadow for pop-out effect */
+    background: linear-gradient(145deg, #ffffff, #e0f2fe);
+    box-shadow: 4px 4px 8px rgba(186, 219, 245, 0.6), -4px -4px 8px #ffffff;
+    color: var(--sky-primary) !important;
+}
+
+/* Main Sections (Form, Calendar, Table) - 3D Blocks */
+.formSection, .calendarSection {
+    margin-top: 1.5rem;
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3d);
+    border: 1px solid rgba(255,255,255,0.6);
+}
+
+/* Titles within sections */
+.formSection .sapMTitle, .calendarSection .sapMTitle {
+    color: var(--sky-dark) !important;
+    font-weight: 800 !important;
+    font-size: 1.7rem;
+    text-shadow: 1px 1px 0 #fff;
+    border-bottom: 2px solid var(--sky-lighter);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+/* 3D Inset Inputs (Recessed look) */
+.sapMInputBase, .sapMSelect, .sapMComboBox {
+    height: auto !important;
+}
+
+.sapMInputBaseInner, .sapMSelect, .sapMComboBoxInner {
+    border-radius: var(--radius-md) !important;
+    border: none !important;
+    background: #f8fafc !important;
+    box-shadow: var(--shadow-3d-inset) !important;  /* Inner shadow to push down */
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+    padding: 12px 15px !important;
+    height: auto !important;
+    min-height: 45px !important;
+    line-height: normal !important;
+    font-size: 1.05rem !important;
+    color: var(--text-main) !important;
+}
+
+.sapMInputBaseInner:focus, .sapMInputBaseInner:active {
+    box-shadow: var(--shadow-3d-inset), 0 0 0 3px var(--sky-light) !important;
+    background: #ffffff !important;
+}
+
+/* Form Labels adjustments */
+.sapUiFormLabel {
+    font-weight: 700 !important;
+    color: var(--text-muted) !important;
+    font-size: 1rem !important;
+    padding-bottom: 5px;
+}
+
+/* =========================================
+   ULTRA 3D ACTION BUTTONS (Clickable depth)
+   ========================================= */
+.sapMBtnInner {
+    border-radius: var(--radius-md) !important;
+    font-weight: 800 !important;
+    font-size: 1.05rem !important;
+    padding: 0 25px !important;
+    height: 45px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s ease-in-out !important; /* Fast for click feel */
+}
+
+/* 1. Primary Button (Add/Update Employee) */
+.sapMBtnEmphasized .sapMBtnInner {
+    background: linear-gradient(to bottom, var(--sky-light), var(--sky-primary)) !important;
+    color: white !important;
+    border: none !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2) !important;
+    box-shadow: var(--btn-shadow) !important;
+    transform: translateY(-4px); /* Float up initially */
+}
+.sapMBtnEmphasized:hover .sapMBtnInner {
+    background: linear-gradient(to bottom, #7dd3fc, var(--sky-light)) !important;
+}
+/* The 3D Push-Down Effect */
+.sapMBtnEmphasized:active .sapMBtnInner {
+    transform: translateY(2px) !important; /* Push down */
+    box-shadow: var(--btn-shadow-active) !important; /* Shrink shadow */
+}
+
+/* 2. Secondary/Ghost Button (Clear Form / View Profile / Edit) */
+.sapMBtnTransparent .sapMBtnInner {
+    background: linear-gradient(145deg, #ffffff, #e0f2fe) !important;
+    color: var(--sky-dark) !important;
+    border: none !important;
+    box-shadow: 4px 4px 8px rgba(186, 219, 245, 0.6), -4px -4px 8px #ffffff !important;
+    transform: translateY(-2px);
+}
+.sapMBtnTransparent:active .sapMBtnInner {
+    transform: translateY(2px) !important;
+    box-shadow: inset 4px 4px 8px rgba(186, 219, 245, 0.6), inset -4px -4px 8px #ffffff !important;
+}
+
+/* 3. Delete / Reject Button */
+.sapMBtnReject .sapMBtnInner {
+    background: linear-gradient(to bottom, #ef4444, #b91c1c) !important;
+    color: white !important;
+    border: none !important;
+    box-shadow: 0 6px 0 #7f1d1d, 0 10px 10px rgba(0,0,0,0.15) !important;
+    transform: translateY(-4px);
+}
+.sapMBtnReject:active .sapMBtnInner {
+    transform: translateY(2px) !important;
+    box-shadow: 0 2px 0 #7f1d1d, 0 4px 4px rgba(0,0,0,0.15) !important;
+}
+
+/* 4. Toolbar Action Icons */
+.sapMBar .sapMBtnIcon {
+    font-size: 1.3rem !important;
+}
+
+/* 3D Employee Table */
+.sapMListTbl {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: none !important;
+    background: #ffffff !important;
+    box-shadow: var(--shadow-3d); /* Popped out table */
+}
+
+.sapMListTblHeader {
+    background: linear-gradient(to right, #f4f8fb, #ffffff) !important;
+    border-bottom: 2px solid var(--sky-lighter) !important;
+}
+
+.sapMColumnHeader .sapMText {
+    font-weight: 800 !important;
+    color: var(--sky-dark) !important;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    padding: 10px 0;
+}
+
+.sapMLIB {
+    border-bottom: 1px solid var(--sky-lighter) !important;
+    transition: all 0.2s ease;
+}
+
+.sapMLIB:hover {
+    background: var(--sky-lighter) !important;
+    transform: scale(1.005);
+    box-shadow: var(--shadow-3d);
+    z-index: 10;
+    position: relative;
+    border-radius: 8px;
+}
+
+/* Bold values in the Table */
+.sapMListTblCell .sapMText {
+    font-size: 1rem;
+}
+.sapMListTblCell .sapMText[id*="salary"] {
+    font-weight: 800;
+    color: var(--success-green);
+}
+.sapMListTblCell .sapMText[id*="id"] {
+    font-weight: 700;
+    color: var(--sky-primary);
+}
+
+/* 3D Calendar Tweaks */
+.sapUiCal {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: var(--shadow-3d-inset); /* Recessed calendar body */
+    border-radius: var(--radius-md);
+    padding: 10px;
+}
+.sapUiCalHead {
+    background: linear-gradient(to right, var(--sky-primary), var(--sky-dark)) !important;
+    border-radius: var(--radius-md);
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.4);
+    margin-bottom: 10px;
+}
+.sapUiCalHead .sapMBtnInner, .sapUiCalHead .sapMBtnIcon {
+    color: white !important;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+.sapUiCalItemNow {
+    border: 3px solid var(--sky-primary) !important;
+    border-radius: 50%;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1);
+}
+.sapUiCalItemSel {
+    background: linear-gradient(145deg, var(--sky-primary), var(--sky-dark)) !important;
+    color: white !important;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(2, 132, 199, 0.5), inset 1px 1px 2px rgba(255,255,255,0.4);
+}

@@ -1,0 +1,17 @@
+<mvc:View
+    controllerName="project1.controller.View3"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m">
+    <MessagePage
+        id="successPage"
+        title="Success"
+        text="Registration Complete"
+        description="Welcome to the Team! The employee profile has been successfully added to the HR system."
+        icon="sap-icon://accept"
+        showNavButton="false">
+        <buttons>
+            <Button text="Back to Start" press=".onBackToHome" type="Emphasized" />
+        </buttons>
+    </MessagePage>
+</mvc:View>

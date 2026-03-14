@@ -1,0 +1,136 @@
+<mvc:View
+    controllerName="project1.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified">
+    
+    <Page title="{i18n>appTitle}" class="sapUiContentPadding">
+        <headerContent>
+            <Button icon="sap-icon://sys-help" press="onHelpPress"/>
+        </headerContent>
+        
+        <content>
+            <!-- Dashboard Section -->
+            <HBox wrap="Wrap" class="sapUiSmallMarginBottom">
+                <VBox class="dashboardCard">
+                    <Text text="Total Employees" class="dashboardTitle"/>
+                    <Text text="Overall" class="dashboardSubTitle"/>
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://employee" class="dashboardIcon"/>
+                        <Text text="{local>/dashboard/total}" class="dashboardValue"/>
+                    </HBox>
+                </VBox>
+                <VBox class="dashboardCard">
+                    <Text text="Departments" class="dashboardTitle"/>
+                    <Text text="Active" class="dashboardSubTitle"/>
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://org-chart" class="dashboardIcon" color="#007833"/>
+                        <Text text="{local>/dashboard/departments}" class="dashboardValue" style="color: #007833;"/>
+                    </HBox>
+                </VBox>
+                <VBox class="dashboardCard">
+                    <Text text="Active Employees" class="dashboardTitle"/>
+                    <Text text="Present" class="dashboardSubTitle"/>
+                    <HBox alignItems="Center">
+                        <core:Icon src="sap-icon://accept" class="dashboardIcon" color="#107e3e"/>
+                        <Text text="{local>/dashboard/active}" class="dashboardValue" style="color: #107e3e;"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+
+            <!-- Form and Calendar Section -->
+            <l:Grid defaultSpan="L8 M12 S12">
+                <l:content>
+                    <!-- Form Section -->
+                    <VBox class="formSection">
+                        <Title text="{local>/formTitle}" level="H2" class="sapUiSmallMarginBottom" />
+                        <f:SimpleForm id="employeeForm" layout="ResponsiveGridLayout" columnsL="1" columnsM="1" editable="true">
+                            <f:content>
+                                <Label text="Employee ID" required="true" />
+                                <Input value="{local>/form/EmployeeID}" editable="{= !${local>/isEditMode}}" placeholder="e.g. EMP006"/>
+                                
+                                <Label text="Name" required="true" />
+                                <Input value="{local>/form/Name}" placeholder="Full Name"/>
+                                
+                                <Label text="Email" required="true" />
+                                <Input value="{local>/form/Email}" placeholder="Email Address" type="Email"/>
+                                
+                                <Label text="Phone Number" required="true" />
+                                <Input value="{local>/form/PhoneNumber}" placeholder="Phone Number"/>
+                                
+                                <Label text="Department" required="true" />
+                                <Input value="{local>/form/Department}" placeholder="Department"/>
+                                
+                                <Label text="Salary" required="true" />
+                                <Input value="{local>/form/Salary}" placeholder="Salary" type="Number"/>
+                                
+                                <Label text="Country" required="true" />
+                                <ComboBox selectedKey="{local>/form/Country}" items="{local>/countries}">
+                                    <core:Item key="{local>key}" text="{local>text}" />
+                                </ComboBox>
+                                
+                                <Label text="Joining Date" required="true" />
+                                <DatePicker value="{local>/form/JoiningDate}" valueFormat="yyyy-MM-dd" displayFormat="yyyy-MM-dd" placeholder="e.g. 2026-12-31" />
+                            </f:content>
+                        </f:SimpleForm>
+                        <HBox justifyContent="End" class="sapUiSmallMarginTop">
+                            <Button text="{= ${local>/isEditMode} ? 'Update Employee' : 'Add Employee' }" type="Emphasized" press="onSaveEmployee" class="sapUiTinyMarginRight"/>
+                            <Button text="Clear Form" type="Transparent" press="onClearForm"/>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Calendar Section -->
+                    <VBox class="calendarSection">
+                        <Title text="Calendar" level="H2" class="sapUiSmallMarginBottom"/>
+                        <u:Calendar id="employeeCalendar" select="onDateSelect" legend="calendarLegend"/>
+                        <u:CalendarLegend id="calendarLegend" class="sapUiSmallMarginTop"/>
+                    </VBox>
+                </l:content>
+            </l:Grid>
+
+            <!-- Table Section -->
+            <VBox class="formSection sapUiSmallMarginTop">
+                <HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Title text="Employee Directory" level="H2" />
+                    <HBox>
+                        <SearchField width="300px" placeholder="Search employee..." liveChange="onSearch" class="sapUiTinyMarginRight"/>
+                        <Button icon="sap-icon://sort" press="onSort" tooltip="Sort Employees" class="sapUiTinyMarginRight"/>
+                        <Button icon="sap-icon://filter" press="onFilter" tooltip="Filter by Department"/>
+                    </HBox>
+                </HBox>
+
+                <Table id="employeeTable" items="{/Employees}" growing="true" growingThreshold="10">
+                    <columns>
+                        <Column><Text text="Employee ID"/></Column>
+                        <Column><Text text="Name"/></Column>
+                        <Column><Text text="Department"/></Column>
+                        <Column><Text text="Salary"/></Column>
+                        <Column><Text text="Country"/></Column>
+                        <Column><Text text="Joining Date"/></Column>
+                        <Column hAlign="Center"><Text text="Actions"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{EmployeeID}" />
+                                <Text text="{Name}" />
+                                <Text text="{Department}" />
+                                <Text text="${Salary}" />
+                                <Text text="{Country}" />
+                                <Text text="{JoiningDate}" />
+                                <HBox justifyContent="Center">
+                                    <Button icon="sap-icon://employee-pane" type="Transparent" press="onViewProfile" tooltip="View Profile" class="sapUiTinyMarginRight" />
+                                    <Button icon="sap-icon://edit" type="Transparent" press="onEditEmployee" tooltip="Edit" class="sapUiTinyMarginRight" />
+                                    <Button icon="sap-icon://delete" type="Reject" press="onDeleteEmployee" tooltip="Delete" />
+                                </HBox>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

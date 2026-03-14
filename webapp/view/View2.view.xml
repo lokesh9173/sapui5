@@ -1,0 +1,33 @@
+<mvc:View
+    controllerName="project1.controller.View2"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m">
+    <Page id="page2" title="HR Portal - Summary" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <ObjectHeader
+                    id="employeeHeader"
+                    title="{summaryModel>/name}"
+                    number="{summaryModel>/id}"
+                    numberUnit="EMP ID">
+                    <attributes>
+                        <ObjectAttribute title="Status" text="Pending Confirmation" />
+                    </attributes>
+                </ObjectHeader>
+                
+                <List headerText="Registration Details" class="sapUiTopMargin">
+                    <items>
+                        <DisplayListItem label="Department" value="{summaryModel>/dept}" />
+                        <DisplayListItem label="Joining Date" value="{summaryModel>/date}" />
+                    </items>
+                </List>
+                
+                <Toolbar design="Transparent" class="sapUiMarginTop">
+                    <ToolbarSpacer />
+                    <Button text="Confirm &amp; Finish" press=".onGoToView3" type="Accept" />
+                </Toolbar>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

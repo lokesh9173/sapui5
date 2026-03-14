@@ -1,0 +1,38 @@
+<mvc:View
+    controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+    <Page id="page1" title="HR Portal - Registration" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <f:SimpleForm id="regForm" editable="true" layout="ResponsiveGridLayout" title="Enter Employee Details" columnsL="1" columnsM="1">
+                    <f:content>
+                        <Label text="Employee ID" required="true" />
+                        <Input id="empId" placeholder="e.g. EMP1234" />
+                        
+                        <Label text="Employee Name" required="true" />
+                        <Input id="empName" placeholder="e.g. John Doe" />
+                        
+                        <Label text="Department" required="true" />
+                        <Select id="empDept">
+                            <core:Item key="Information Technology" text="Information Technology" />
+                            <core:Item key="Human Resources" text="Human Resources" />
+                            <core:Item key="Finance" text="Finance" />
+                            <core:Item key="Sales and Marketing" text="Sales and Marketing" />
+                        </Select>
+                        
+                        <Label text="Joining Date" required="true"/>
+                        <DatePicker id="empDate" placeholder="Select Date" valueFormat="yyyy-MM-dd" displayFormat="MMM d, yyyy" />
+                    </f:content>
+                </f:SimpleForm>
+                <Toolbar design="Transparent" class="sapUiMarginTop">
+                    <ToolbarSpacer />
+                    <Button text="Review Details &amp; Continue" press=".onGoToView2" type="Emphasized" />
+                </Toolbar>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

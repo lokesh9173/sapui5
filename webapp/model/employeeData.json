@@ -1,0 +1,59 @@
+{
+  "Employees": [
+    {
+      "EmployeeID": "EMP001",
+      "Name": "John Doe",
+      "Email": "john.doe@example.com",
+      "PhoneNumber": "123-456-7890",
+      "Department": "IT",
+      "Salary": 75000,
+      "Country": "United States",
+      "JoiningDate": "2023-01-15",
+      "Status": "Active"
+    },
+    {
+      "EmployeeID": "EMP002",
+      "Name": "Jane Smith",
+      "Email": "jane.smith@example.com",
+      "PhoneNumber": "098-765-4321",
+      "Department": "HR",
+      "Salary": 65000,
+      "Country": "United Kingdom",
+      "JoiningDate": "2022-11-01",
+      "Status": "Active"
+    },
+    {
+      "EmployeeID": "EMP003",
+      "Name": "Robert Brown",
+      "Email": "robert.b@example.com",
+      "PhoneNumber": "555-123-4567",
+      "Department": "Finance",
+      "Salary": 85000,
+      "Country": "Canada",
+      "JoiningDate": "2021-08-20",
+      "Status": "Active"
+    },
+    {
+      "EmployeeID": "EMP004",
+      "Name": "Emily Davis",
+      "Email": "emily.d@example.com",
+      "PhoneNumber": "444-987-6543",
+      "Department": "Marketing",
+      "Salary": 72000,
+      "Country": "Australia",
+      "JoiningDate": "2023-05-10",
+      "Status": "Active"
+    },
+    {
+      "EmployeeID": "EMP005",
+      "Name": "Michael Wilson",
+      "Email": "michael.w@example.com",
+      "PhoneNumber": "333-555-7777",
+      "Department": "Sales",
+      "Salary": 68000,
+      "Country": "Germany",
+      "JoiningDate": "2024-02-15",
+      "Status": "Active"
+    }
+  ]
+}
